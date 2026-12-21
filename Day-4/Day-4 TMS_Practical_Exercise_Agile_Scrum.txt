@@ -1,0 +1,511 @@
+PRACTICAL EXERCISE – TRAINING MANAGEMENT SYSTEM (TMS)
+AGILE SCRUM AND JIRA
+
+Project: Training Management System
+Methodology: Agile Scrum
+Tool: JIRA
+Duration: 60 Minutes
+
+Note: This is a sample requirement-analysis and Scrum-planning document. Confirm priorities, estimates, Sprint scope, and task ownership with your team and Product Owner before entering them in JIRA.
+
+============================================================
+TASK 1 – UNDERSTAND THE PROBLEM
+============================================================
+
+1.1 Business Problems
+
+1. Learner information is stored in multiple spreadsheets, making it difficult to find and maintain accurate records.
+2. Course details are difficult to track and update because there is no centralised system.
+3. Learners are enrolled manually into courses and batches, which takes time.
+4. Duplicate enrollments may occur because there is no consistent validation process.
+5. Trainers maintain attendance manually, increasing the possibility of missing or incorrect records.
+6. Assessment scores are stored separately, making learner performance difficult to monitor.
+7. Preparing attendance and performance reports takes significant time.
+8. Administrators do not have a single view of training activities.
+
+1.2 Target Users
+
+- Administrator: Manages learners, courses, batches, trainers, and overall training activities.
+- Trainer: Views assigned batches, records attendance, and enters assessment scores.
+- Learner: Views enrolled courses, batch information, attendance, and assessment results.
+- Management: Reviews reports and monitors the overall performance of training operations.
+
+1.3 Business Goals
+
+- Centralise learner, course, batch, and trainer information.
+- Simplify the enrollment process.
+- Prevent duplicate enrollments.
+- Maintain accurate attendance records.
+- Store and track assessment scores.
+- Generate attendance and performance reports.
+- Provide role-appropriate access to information.
+- Reduce manual work and improve operational efficiency.
+
+1.4 Expected Benefits
+
+- A single reliable source of training information.
+- Less duplicate data and fewer manual errors.
+- Faster learner enrollment and attendance recording.
+- Easier access to assessment and performance information.
+- Faster report generation.
+- Better coordination between administrators, trainers, learners, and management.
+- Improved visibility into training activities.
+
+============================================================
+TASK 2 – PRODUCT VISION
+============================================================
+
+Product Vision:
+
+"To build a centralised Training Management System for administrators, trainers, learners, and management that simplifies training operations, improves data accuracy, and provides easy access to enrollment, attendance, assessment, and performance information."
+
+============================================================
+TASK 3 – PRODUCT BACKLOG: EPICS AND USER STORIES
+============================================================
+
+The following six Epics and twelve User Stories form a sample Product Backlog.
+
+EPIC 1: LEARNER MANAGEMENT
+
+US-01: Register a learner
+As an administrator, I want to register a learner with the required details so that the institute can maintain a centralised learner record.
+
+Acceptance Criteria:
+1. Given that all mandatory learner details are valid, when the administrator submits the registration form, then the system should create the learner record and generate or assign a unique Learner ID.
+2. Given that a mandatory field is missing or the email format is invalid, when the administrator submits the form, then the system should display validation messages and should not save an invalid record.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-02: Search learner details
+As an administrator, I want to search for a learner using the Learner ID so that I can quickly retrieve the correct learner record.
+
+Acceptance Criteria:
+1. Given that a learner exists, when the administrator searches using the learner's ID, then the system should display the matching learner details.
+2. Given that no learner matches the entered ID, when the administrator performs the search, then the system should display a clear "Learner not found" message.
+
+MoSCoW: Must Have
+Story Points: 3
+
+EPIC 2: COURSE MANAGEMENT
+
+US-03: Create a course
+As an administrator, I want to create a course with its name, description, and fee so that the institute can maintain the courses it offers.
+
+Acceptance Criteria:
+1. Given that the course name and other mandatory details are valid, when the administrator saves the course, then the system should create the course record with a unique Course ID.
+2. Given that a mandatory course field is missing, when the administrator submits the form, then the system should show a validation message and should not save the course.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-04: View course details
+As an administrator, I want to view course details so that I can check the information before assigning learners to a course.
+
+Acceptance Criteria:
+1. Given that a course exists, when the administrator searches for or selects the Course ID, then the system should display the course name, description, and fee.
+2. Given that the requested Course ID does not exist, when the administrator searches for it, then the system should display a message indicating that the course was not found.
+
+MoSCoW: Should Have
+Story Points: 2
+
+EPIC 3: BATCH MANAGEMENT
+
+US-05: Create a training batch
+As an administrator, I want to create a batch for a course with its schedule and trainer so that learners can be assigned to an organised training group.
+
+Acceptance Criteria:
+1. Given that the selected course and trainer exist and the batch details are valid, when the administrator creates the batch, then the system should save the batch with a unique Batch ID.
+2. Given that the batch is missing a required value such as course, trainer, or start date, when the administrator submits it, then the system should display validation messages and should not create the batch.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-06: View batch details
+As a trainer, I want to view the details of my assigned batch so that I can check its course, schedule, and learner list.
+
+Acceptance Criteria:
+1. Given that a batch is assigned to the trainer, when the trainer opens the batch, then the system should display its course, schedule, and enrolled learners.
+2. Given that the trainer has no assigned batches, when the trainer opens the batch list, then the system should display an appropriate empty-state message.
+
+MoSCoW: Should Have
+Story Points: 3
+
+EPIC 4: ENROLLMENT MANAGEMENT
+
+US-07: Enroll a learner into a course
+As an administrator, I want to enroll a learner into an available course or batch so that the learner can participate in the training programme.
+
+Acceptance Criteria:
+1. Given that the learner, course, and selected batch are valid and capacity is available, when the administrator submits the enrollment, then the system should save the enrollment successfully.
+2. Given that the learner or selected batch is invalid or the batch is full, when the administrator submits the enrollment, then the system should reject it and display the reason.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-08: Prevent duplicate enrollment
+As an administrator, I want the system to prevent the same learner from being enrolled more than once in the same batch so that enrollment records remain accurate.
+
+Acceptance Criteria:
+1. Given that the learner already has an active enrollment in a batch, when the administrator attempts to enroll that learner in the same batch again, then the system should reject the duplicate and display a message.
+2. Given that the learner does not have an active enrollment in the selected batch, when the administrator submits a valid enrollment, then the system should allow it.
+
+MoSCoW: Must Have
+Story Points: 3
+
+EPIC 5: ATTENDANCE MANAGEMENT
+
+US-09: Record daily attendance
+As a trainer, I want to record daily attendance for learners in my batch so that the institute can maintain accurate attendance information.
+
+Acceptance Criteria:
+1. Given that the trainer selects an assigned batch and a valid date, when the trainer marks each learner as Present or Absent and submits the attendance, then the system should save the attendance records.
+2. Given that attendance has already been submitted for the same batch and date, when the trainer attempts to submit it again, then the system should prevent duplicate attendance entries or guide the trainer to the update process.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-10: View attendance summary
+As an administrator, I want to view attendance information for a learner or batch so that I can monitor attendance.
+
+Acceptance Criteria:
+1. Given that attendance records exist, when the administrator selects a learner or batch and a date range, then the system should display the matching attendance summary.
+2. Given that no attendance records match the selected filters, when the administrator requests the summary, then the system should display a message that no records were found.
+
+MoSCoW: Should Have
+Story Points: 5
+
+EPIC 6: ASSESSMENT AND REPORTING
+
+US-11: Record assessment scores
+As a trainer, I want to enter assessment scores for learners in my assigned batch so that learner performance can be tracked.
+
+Acceptance Criteria:
+1. Given that the learner belongs to the selected batch and the score is within the permitted range, when the trainer submits the assessment result, then the system should save the score against the correct learner and assessment.
+2. Given that the score is outside the permitted range or required information is missing, when the trainer submits the result, then the system should show a validation message and should not save the invalid score.
+
+MoSCoW: Must Have
+Story Points: 5
+
+US-12: View learner performance report
+As management, I want to view a learner performance report so that I can understand assessment results and identify learners who may need support.
+
+Acceptance Criteria:
+1. Given that assessment records exist for a learner, when management selects the learner and requests the report, then the system should display the available assessment results and overall performance summary.
+2. Given that no assessment records exist for the selected learner, when management requests the report, then the system should display a message that no assessment data is available.
+
+MoSCoW: Could Have
+Story Points: 5
+
+============================================================
+TASK 5 – INVEST REVIEW
+============================================================
+
+INVEST means:
+
+I – Independent: The story can be developed with minimal dependency on other stories.
+N – Negotiable: The story describes the need, while details can be discussed with the Product Owner.
+V – Valuable: The story provides value to a user or the business.
+E – Estimable: The team understands the scope sufficiently to estimate the work.
+S – Small: The story is small enough to complete within a Sprint.
+T – Testable: Clear conditions can be used to verify whether the story is complete.
+
+INVEST Review Summary:
+
+US-01 Register learner:
+I – Yes, can be developed as a focused learner registration feature.
+N – Yes, form fields and validation details can be discussed.
+V – Yes, creates central learner records.
+E – Yes, required fields and validations are known.
+S – Yes, limited to registration.
+T – Yes, valid and invalid submissions can be tested.
+
+US-02 Search learner:
+I – Yes, a focused search function.
+N – Yes, search filters can be discussed.
+V – Yes, helps retrieve learner records quickly.
+E – Yes, search by Learner ID is clear.
+S – Yes, limited to one search method.
+T – Yes, found and not-found cases can be tested.
+
+US-03 Create course:
+I – Yes, focused on course creation.
+N – Yes, course fields can be agreed.
+V – Yes, maintains course information.
+E – Yes, required course details are identified.
+S – Yes, limited to creating one course record.
+T – Yes, valid and invalid course data can be tested.
+
+US-04 View course:
+I – Yes, a focused read-only function.
+N – Yes, displayed fields can be discussed.
+V – Yes, helps administrators verify course details.
+E – Yes, Course ID lookup is clear.
+S – Yes, limited to viewing details.
+T – Yes, existing and missing courses can be tested.
+
+US-05 Create batch:
+I – Partially dependent on course and trainer records being available.
+N – Yes, schedule and batch details can be discussed.
+V – Yes, organises training delivery.
+E – Yes, required batch information is known.
+S – Yes, limited to creating a batch.
+T – Yes, valid and incomplete batch submissions can be tested.
+
+US-06 View batch:
+I – Depends on batch and trainer assignment data.
+N – Yes, displayed information can be discussed.
+V – Yes, helps trainers prepare for training.
+E – Yes, assigned-batch view is clear.
+S – Yes, limited to viewing assigned batches.
+T – Yes, assigned and unassigned cases can be tested.
+
+US-07 Enroll learner:
+I – Depends on learner, course, and batch records.
+N – Yes, enrollment workflow can be discussed.
+V – Yes, enables participation in training.
+E – Yes, required validation rules are identified.
+S – Yes, limited to one enrollment operation.
+T – Yes, valid, invalid, and full-batch cases can be tested.
+
+US-08 Prevent duplicate enrollment:
+I – Depends on enrollment records being available.
+N – Yes, duplicate rules can be discussed.
+V – Yes, prevents inaccurate records.
+E – Yes, learner and batch combination is clear.
+S – Yes, limited to duplicate validation.
+T – Yes, duplicate and non-duplicate cases can be tested.
+
+US-09 Record attendance:
+I – Depends on batch and learner records.
+N – Yes, attendance statuses and workflow can be discussed.
+V – Yes, maintains daily attendance.
+E – Yes, batch, date, learner, and status are clear.
+S – Yes, limited to one batch and date submission.
+T – Yes, valid and duplicate submissions can be tested.
+
+US-10 View attendance:
+I – Depends on saved attendance data.
+N – Yes, filters and summary fields can be discussed.
+V – Yes, supports attendance monitoring.
+E – Yes, learner/batch and date filters are clear.
+S – Yes, limited to a basic summary.
+T – Yes, matching and empty results can be tested.
+
+US-11 Record assessment:
+I – Depends on learner and batch records.
+N – Yes, score rules and assessment fields can be discussed.
+V – Yes, tracks learner performance.
+E – Yes, score range and learner association are defined.
+S – Yes, limited to recording a score.
+T – Yes, valid and invalid scores can be tested.
+
+US-12 View performance report:
+I – Depends on assessment data.
+N – Yes, report layout and measures can be discussed.
+V – Yes, helps management identify performance.
+E – Yes, learner and assessment data are known.
+S – Yes, limited to a basic learner report.
+T – Yes, report results can be compared with stored scores.
+
+Improvement to weak or dependent stories:
+- Keep US-05 focused on creating one batch; do not include batch editing, cancellation, and reporting in the same story.
+- Keep US-07 focused on one enrollment transaction; duplicate prevention is separately described in US-08.
+- Keep US-10 focused on a basic attendance summary; advanced charts and exports can be separate future stories.
+- Record dependencies in JIRA instead of combining several features into one large story.
+
+============================================================
+TASK 6 – PRIORITISATION AND ESTIMATION
+============================================================
+
+MoSCoW Meaning:
+
+Must Have – Essential for the first usable release.
+Should Have – Important, but the release can still work without it temporarily.
+Could Have – Useful enhancement if time and capacity permit.
+Won't Have (this time) – Not included in the current release or agreed scope.
+
+Fibonacci Story Points:
+1, 2, 3, 5, 8
+
+Story Points represent relative effort, complexity, and uncertainty. They are not hours or days.
+
+Product Backlog Summary:
+
+Story   Epic                         Priority       Points
+US-01   Learner Management            Must Have      5
+US-02   Learner Management            Must Have      3
+US-03   Course Management             Must Have      5
+US-04   Course Management             Should Have    2
+US-05   Batch Management              Must Have      5
+US-06   Batch Management              Should Have    3
+US-07   Enrollment Management         Must Have      5
+US-08   Enrollment Management         Must Have      3
+US-09   Attendance Management         Must Have      5
+US-10   Attendance Management         Should Have    5
+US-11   Assessment Management         Must Have      5
+US-12   Reporting and Analytics       Could Have     5
+
+Total estimated Product Backlog: 51 Story Points.
+
+Note: The total is only the estimate of the twelve sample stories. It is not a commitment to complete all stories in one Sprint. The Product Owner orders the Product Backlog, and the Developers select a realistic Sprint scope based on capacity and the Sprint Goal.
+
+============================================================
+TASK 7 – SCRUM PLANNING
+============================================================
+
+7.1 Definition of Ready (DoR)
+
+A User Story is Ready for Sprint Planning when:
+
+1. The story has a clear title and description.
+2. It follows the As a / I want / So that format.
+3. The business value is understood.
+4. Acceptance Criteria are written and understandable.
+5. The story is small enough to complete within a Sprint.
+6. Dependencies and assumptions are identified.
+7. The team understands the story sufficiently to estimate it.
+8. The Product Owner has assigned a priority.
+9. Required designs, data, or access information are available or their dependencies are clear.
+
+7.2 Definition of Done (DoD)
+
+A User Story is Done when:
+
+1. All agreed acceptance criteria are satisfied.
+2. The implementation is completed according to the team's agreed standards.
+3. Relevant unit tests are completed and pass.
+4. Required integration tests are completed and pass, where applicable.
+5. Code has been reviewed and approved.
+6. No known critical defects remain.
+7. Documentation is updated where required.
+8. The work is integrated into the agreed branch or shared environment.
+9. The Product Owner or authorised representative confirms that the acceptance criteria are met.
+10. The JIRA issue is updated and moved to Done.
+
+7.3 Suggested Sprint 1 Goal
+
+"Sprint 1 will establish the basic master-data foundation of the TMS by enabling administrators to register and search learners and create and view course details."
+
+This goal provides the basic learner and course information needed by later batch and enrollment functionality.
+
+7.4 Suggested Sprint 1 Backlog
+
+Selected Stories:
+- US-01: Register a learner – 5 points.
+- US-02: Search learner details – 3 points.
+- US-03: Create a course – 5 points.
+- US-04: View course details – 2 points.
+
+Total: 15 Story Points.
+
+The team should confirm that 15 points are realistic based on its capacity and previous velocity. If the team does not have previous velocity, it should use its availability and discussion during Sprint Planning rather than assuming that 15 points are guaranteed.
+
+7.5 Technical Task Breakdown
+
+US-01: Register a learner – 5 points
+- Confirm mandatory learner fields with the Product Owner.
+- Design the learner registration form or input structure.
+- Define Learner table fields and constraints.
+- Implement learner registration.
+- Add mandatory-field and email validation.
+- Test valid and invalid registration.
+- Review against acceptance criteria.
+
+US-02: Search learner details – 3 points
+- Confirm the search key and displayed learner fields.
+- Design the learner search interface or query.
+- Implement search using Learner ID.
+- Handle learner-not-found results.
+- Test existing and non-existing Learner IDs.
+- Review against acceptance criteria.
+
+US-03: Create a course – 5 points
+- Confirm required course fields with the Product Owner.
+- Design the Course table fields and constraints.
+- Implement course creation.
+- Add mandatory-field validation.
+- Test valid and invalid course submissions.
+- Review against acceptance criteria.
+
+US-04: View course details – 2 points
+- Confirm the course fields to display.
+- Implement course lookup by Course ID.
+- Display course details.
+- Handle a missing Course ID.
+- Test existing and non-existing course records.
+- Review against acceptance criteria.
+
+7.6 Dependencies and Possible Impediments
+
+Dependencies:
+- Learner search depends on learner records being available.
+- Course viewing depends on course records being created.
+- Database-related work depends on SQL Server availability and permissions.
+- Developers need access to the JIRA project and source repository, if one is used.
+- The Product Owner must clarify mandatory fields and validation rules.
+
+Possible Impediments:
+- SQL Server is unavailable or credentials are missing.
+- JIRA permissions prevent team members from updating issues.
+- Required learner or course fields are unclear.
+- Team members are unavailable or task ownership is unclear.
+- Changes to requirements affect the selected Sprint work.
+
+Response:
+The Scrum Master helps make impediments visible and coordinates with the relevant people. Developers continue with independent work where possible, such as clarifying requirements, preparing table designs, and writing test scenarios. The team keeps the Product Owner informed about any risk to the Sprint Goal.
+
+============================================================
+DISCUSSION QUESTIONS – SAMPLE ANSWERS
+============================================================
+
+1. Why does the institute need a TMS?
+
+The institute needs a TMS because its current spreadsheet and manual processes create scattered records, duplicate enrollments, attendance errors, and delays in report preparation. A centralised TMS can maintain consistent information and simplify training operations.
+
+2. Who are the main users?
+
+The main users are administrators, trainers, learners, and management. Administrators manage training data, trainers handle attendance and assessment activities, learners view their training information, and management monitors reports and overall performance.
+
+3. Which features are most important for the first release?
+
+The first release should focus on essential master data and training operations: learner management, course management, batch management, enrollment, and attendance. Assessment and reporting can be introduced incrementally after the required data is available. Final release priorities should be confirmed with the Product Owner.
+
+4. How would you prevent duplicate enrollment?
+
+The system should check whether an active enrollment already exists for the same learner and batch before saving a new enrollment. A database-level unique constraint on the appropriate learner-and-batch combination can provide additional protection. If a duplicate is found, the system should reject the request and display a clear message.
+
+5. How would you track learner attendance?
+
+A trainer selects an assigned batch and date, marks each learner as Present or Absent, and submits the attendance. The system stores the learner, batch, date, and status. It should prevent duplicate attendance entries for the same learner and batch on the same date, while allowing authorised corrections.
+
+6. How would Agile help deliver this application incrementally?
+
+Agile divides the project into short Sprints. The team can deliver and review a small set of working features in each Sprint, collect feedback from the Product Owner and users, and reprioritise the Product Backlog. This reduces the risk of building the wrong features and allows the TMS to improve incrementally.
+
+============================================================
+JIRA IMPLEMENTATION CHECKLIST
+============================================================
+
+[ ] Create or confirm the TMS JIRA project.
+[ ] Add the Product Vision to the project documentation or an appropriate JIRA page.
+[ ] Create at least 5 Epics (this sample provides 6).
+[ ] Create at least 10 User Stories (this sample provides 12).
+[ ] Link every User Story to the correct Epic.
+[ ] Add at least 2 Given–When–Then Acceptance Criteria to every story.
+[ ] Add the INVEST review to the story description, a comment, or the homework document.
+[ ] Set MoSCoW priority for every story.
+[ ] Add Fibonacci Story Points to every story.
+[ ] Add the Definition of Ready and Definition of Done to the project documentation.
+[ ] Create Sprint 1.
+[ ] Add the Sprint Goal.
+[ ] Move the selected stories into Sprint 1.
+[ ] Create technical subtasks under each selected story.
+[ ] Assign task owners.
+[ ] Record dependencies and impediments.
+[ ] Review the Sprint 1 backlog with the team before starting the Sprint.
+[ ] Share the updated JIRA board and this document with the trainer.
+
+============================================================
+END OF DOCUMENT
+============================================================

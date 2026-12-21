@@ -1,0 +1,92 @@
+Day 5 – Practical Assessment(task)
+Database Fundamentals – SQL Server & MongoDB
+Project: Training Management System (TMS)
+Duration: 45 Minutes
+Total Marks: 30
+Objective
+Create and manage relational tables using SQL Server and perform CRUD operations using MongoDB.
+Task 1 – SQL Server (15 Marks)
+Create the following four tables:
+Learner_Practical
+Course_Practical
+Trainer_Practical
+Enrollment_Practical
+Requirements
+1. Learner_Practical
+Learner_ID – INT, Primary Key
+Learner_Name – VARCHAR(100), NOT NULL
+Email – VARCHAR(100), UNIQUE
+2. Course_Practical
+Course_ID – INT, Primary Key
+Course_Name – VARCHAR(100), NOT NULL
+Fee – DECIMAL(10,2), CHECK (Fee > 0)
+3. Trainer_Practical
+Trainer_ID – INT, Primary Key
+Trainer_Name – VARCHAR(100), NOT NULL
+Email – VARCHAR(100), UNIQUE
+4. Enrollment_Practical
+Enrollment_ID – INT, Primary Key
+Learner_ID – INT, Foreign Key referencing Learner_Practical
+Course_ID – INT, Foreign Key referencing Course_Practical
+Perform the following operations
+Insert at least 3 learners.
+Insert at least 2 courses.
+Insert at least 2 trainers.
+Insert at least 2 enrollment records.
+Display all records from each table using SELECT.
+Write a SELECT query using WHERE to find learners from a particular city (add a City column to your Learner table).
+Update the fee of one course.
+Delete one learner who has no enrollment record.
+Try inserting an invalid Learner_ID into Enrollment_Practical.
+Capture the foreign key constraint error.
+Expected Learning: Tables, Primary Keys, Foreign Keys, Constraints, INSERT, SELECT, UPDATE, DELETE and Referential Integrity.
+Task 2 – MongoDB (10 Marks)
+Select or create the database:
+use TMS_Practical
+Create the following collections:
+learner_feedback
+activity_log
+Requirements
+learner_feedback
+Insert at least 3 documents with:
+learner_id
+learner_name
+feedback
+rating
+activity_log
+Insert at least 3 documents with:
+user_id
+action
+activity_date
+details
+Perform the following operations
+Insert one document using insertOne().
+Insert multiple documents using insertMany().
+Display all documents using find().
+Find feedback where rating is greater than 3.
+Update one feedback record using updateOne().
+Delete one feedback record using deleteOne().
+Create one additional collection with JSON Schema validation.
+Try inserting an invalid document and capture the validation error.
+Task 3 – Conceptual Questions (5 Marks)
+Answer the following:
+What is the difference between SQL and NoSQL?
+What is a Primary Key?
+What is a Foreign Key?
+What is referential integrity?
+What is the difference between a MongoDB collection and a document?
+Submission Requirements
+Submit the following:
+SQL script containing CREATE TABLE and INSERT statements.
+SQL queries for SELECT, UPDATE and DELETE.
+MongoDB commands used for CRUD operations.
+Screenshot of successful SQL Server table creation and query results.
+Screenshot of MongoDB collections and documents.
+Screenshot of foreign key and schema validation errors.
+Answers to conceptual questions.
+Important Instructions:
+Use meaningful sample data.
+Execute all queries and verify the output.
+Do not submit only screenshots; include your SQL and MongoDB code.
+Ensure that all operations are performed successfully wherever valid.
+Deadline: Before the next training session.

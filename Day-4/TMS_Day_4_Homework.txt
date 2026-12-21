@@ -1,0 +1,529 @@
+DAY 4 – HOMEWORK ASSIGNMENT
+TRAINING MANAGEMENT SYSTEM (TMS) – AGILE & SCRUM
+
+Project: Training Management System
+Tool: JIRA
+Methodology: Agile Scrum
+
+Note: This document is a sample homework answer. Update the JIRA issue keys, team names, actual work completed, and impediment status to match your team's real Sprint 1 board and simulation.
+
+============================================================
+TASK 1: COMPLETE SPRINT 1 BACKLOG
+============================================================
+
+1.1 Sprint Goal
+
+Sprint 1 Goal:
+"Establish the basic master-data foundation of the Training Management System by enabling the team to capture and maintain learner, course, and trainer details."
+
+This goal gives the team the basic information needed for later modules such as batch creation, enrollment, attendance, and assessment management.
+
+1.2 Suggested Sprint 1 Backlog
+
+Story 1: Learner Management – Create and maintain learner details
+Priority: High / Must Have
+Story Points: 5
+Description:
+As an administrator, I want to add and maintain learner details so that learner information is available in one centralized system.
+
+Technical Tasks:
+- Design the Learner table structure.
+- Identify required fields such as Learner_ID, Learner_Name, Email, and Contact_Number.
+- Define primary key, NOT NULL, and UNIQUE constraints.
+- Create the Learner table in SQL Server.
+- Prepare sample learner records.
+- Test insert, update, and retrieve operations.
+- Review the implementation and update the JIRA issue.
+
+Story 2: Course Management – Create and maintain course details
+Priority: High / Must Have
+Story Points: 5
+Description:
+As an administrator, I want to add and maintain course details so that the institute can manage the courses offered to learners.
+
+Technical Tasks:
+- Identify course fields such as Course_ID, Course_Name, and Fee.
+- Design the Course table.
+- Define primary key and validation constraints.
+- Create the Course table in SQL Server.
+- Insert sample course records.
+- Test insert, update, and retrieve operations.
+- Review the implementation and update the JIRA issue.
+
+Story 3: Trainer Management – Create and maintain trainer details
+Priority: High / Must Have
+Story Points: 3
+Description:
+As an administrator, I want to store trainer details so that the institute can identify and manage trainers.
+
+Technical Tasks:
+- Identify trainer fields such as Trainer_ID, Trainer_Name, and Email.
+- Design the Trainer table.
+- Define primary key, NOT NULL, and UNIQUE constraints.
+- Create the Trainer table in SQL Server.
+- Insert sample trainer records.
+- Test insert and retrieve operations.
+- Review the implementation and update the JIRA issue.
+
+Suggested total Sprint 1 estimate: 13 Story Points.
+
+1.3 Dependencies
+
+- SQL Server must be installed and accessible before database creation and testing.
+- The team must agree on field names, data types, and mandatory fields.
+- Learner, Course, and Trainer master data should be available before dependent modules are implemented.
+- Team members need access to the JIRA project and Sprint 1 board.
+- Database connection details and permissions must be provided by the responsible administrator.
+
+1.4 Possible Impediments
+
+- SQL Server access or connection failure.
+- Missing database credentials or permissions.
+- Unclear requirements or changes to required fields.
+- Conflicts when multiple developers update the same database objects.
+- Lack of clarity about task ownership or acceptance criteria.
+
+1.5 JIRA Update Steps
+
+1. Open the TMS project in JIRA.
+2. Open the Backlog.
+3. Review the existing Product Backlog and select the stories that support the Sprint Goal.
+4. Create Sprint 1 if it does not already exist.
+5. Move the selected stories into Sprint 1.
+6. Add the Sprint Goal in the sprint details.
+7. Add Story Points to each story.
+8. Create technical subtasks under each story and assign owners.
+9. Add dependencies and blockers in the issue description, links, or comments.
+10. Confirm the Sprint 1 backlog with the team and start the sprint only after Sprint Planning.
+
+============================================================
+TASK 2: ENROLLMENT MANAGEMENT – USER STORIES
+============================================================
+
+Epic: Enrollment Management
+
+STORY 1: Enroll a learner into a course
+Story:
+As an administrator, I want to enroll a learner into a course so that the learner can participate in the selected course.
+
+Acceptance Criteria:
+
+AC 1:
+Given that the learner and course exist and the learner is not already enrolled,
+When the administrator submits a valid enrollment,
+Then the system should create the enrollment successfully.
+
+AC 2:
+Given that the administrator submits an enrollment with a missing learner or course,
+When the system validates the request,
+Then the system should display a suitable validation message and should not create the enrollment.
+
+MoSCoW Priority: Must Have
+Story Points: 5
+
+INVEST Review:
+- Independent: Can be developed as a separate enrollment function.
+- Negotiable: Form fields and workflow details can be discussed.
+- Valuable: Allows learners to join courses.
+- Estimable: The required validation and save operation are understandable.
+- Small: Can be completed within a sprint with defined scope.
+- Testable: Successful and invalid enrollment cases can be tested.
+
+STORY 2: Prevent duplicate enrollment
+Story:
+As an administrator, I want the system to prevent duplicate enrollment of the same learner in the same course so that enrollment records remain accurate.
+
+Acceptance Criteria:
+
+AC 1:
+Given that a learner is already enrolled in a course,
+When the administrator tries to enroll the same learner in the same course again,
+Then the system should reject the duplicate enrollment and display a message.
+
+AC 2:
+Given that a learner is not enrolled in the selected course,
+When the administrator submits the enrollment,
+Then the system should allow the enrollment if all other validations pass.
+
+MoSCoW Priority: Must Have
+Story Points: 3
+
+INVEST Review:
+- Independent: Duplicate validation can be implemented as a focused rule.
+- Negotiable: The exact warning message and validation location can be agreed.
+- Valuable: Prevents incorrect or repeated records.
+- Estimable: The learner-course combination can be checked.
+- Small: The scope is limited to duplicate checking.
+- Testable: Existing and non-existing enrollment cases can be tested.
+
+STORY 3: View learner enrollment details
+Story:
+As an administrator, I want to view a learner's enrollment details so that I can check the courses in which the learner is registered.
+
+Acceptance Criteria:
+
+AC 1:
+Given that the learner has one or more enrollment records,
+When the administrator searches using the learner ID,
+Then the system should display the learner's enrollment details.
+
+AC 2:
+Given that the learner has no enrollment records,
+When the administrator searches using the learner ID,
+Then the system should display a message indicating that no enrollments are available.
+
+MoSCoW Priority: Should Have
+Story Points: 3
+
+INVEST Review:
+- Independent: Viewing records can be implemented separately from enrollment creation.
+- Negotiable: Search filters and displayed columns can be agreed.
+- Valuable: Helps administrators track learner registrations.
+- Estimable: The required learner and enrollment information is known.
+- Small: The first version can focus on one learner ID search.
+- Testable: Results can be checked for learners with and without enrollments.
+
+============================================================
+TASK 3: ATTENDANCE MANAGEMENT – USER STORIES
+============================================================
+
+Epic: Attendance Management
+
+STORY 1: Record daily attendance
+Story:
+As a trainer, I want to record daily attendance for learners in a batch so that learner attendance is maintained accurately.
+
+Acceptance Criteria:
+
+AC 1:
+Given that the trainer selects a valid batch and attendance date,
+When the trainer marks each learner as Present or Absent and submits the attendance,
+Then the system should save the attendance records for that batch and date.
+
+AC 2:
+Given that the trainer has not selected a required batch or date,
+When the trainer tries to submit attendance,
+Then the system should show a validation message and should not save incomplete attendance.
+
+MoSCoW Priority: Must Have
+Story Points: 5
+
+INVEST Review:
+- Independent: Attendance recording is a separate business function.
+- Negotiable: Attendance entry screen and optional remarks can be discussed.
+- Valuable: Maintains daily attendance records.
+- Estimable: Batch, learner, date, and attendance status are defined.
+- Small: The initial scope is recording attendance for one batch and date.
+- Testable: Valid and incomplete submissions can be tested.
+
+STORY 2: Update attendance records
+Story:
+As an authorized trainer, I want to update an attendance record so that genuine corrections can be made when an attendance entry is incorrect.
+
+Acceptance Criteria:
+
+AC 1:
+Given that an attendance record exists,
+When an authorized trainer changes the attendance status and saves it,
+Then the system should update the record.
+
+AC 2:
+Given that the selected attendance record does not exist,
+When the trainer attempts to update it,
+Then the system should display an appropriate message and leave the data unchanged.
+
+MoSCoW Priority: Should Have
+Story Points: 3
+
+INVEST Review:
+- Independent: Updating can be developed after the basic attendance record structure exists.
+- Negotiable: Permission rules and correction reasons can be agreed.
+- Valuable: Corrects genuine attendance mistakes.
+- Estimable: The update operation and validation are clear.
+- Small: The scope is limited to updating an existing record.
+- Testable: Existing and missing record scenarios can be tested.
+
+STORY 3: View attendance reports
+Story:
+As an administrator, I want to view attendance reports for a batch so that I can monitor learner attendance and identify low attendance.
+
+Acceptance Criteria:
+
+AC 1:
+Given that attendance records are available for a batch,
+When the administrator selects the batch and date range,
+Then the system should display the attendance report for that selection.
+
+AC 2:
+Given that no attendance records are available for the selected batch and date range,
+When the administrator requests the report,
+Then the system should display a message that no records were found.
+
+MoSCoW Priority: Could Have
+Story Points: 5
+
+INVEST Review:
+- Independent: Report viewing can be developed as a separate feature after attendance data is available.
+- Negotiable: Report columns, filters, and export options can be discussed.
+- Valuable: Helps management monitor attendance.
+- Estimable: The batch and date-range filters are understood.
+- Small: The first version can provide a basic batch report.
+- Testable: Reports can be checked against saved attendance records.
+
+============================================================
+TASK 4: SCRUM SIMULATION DOCUMENTATION
+============================================================
+
+A. IMPEDIMENT LOG
+
+Impediment ID: IMP-01
+Impediment: SQL Server database access is unavailable.
+
+Description:
+The team is unable to connect to the SQL Server database because access or connection details are not available. As a result, database creation and database-related testing cannot proceed.
+
+Impact on Sprint Goal:
+The issue may delay the creation and testing of Learner, Course, and Trainer tables. It can affect progress toward the Sprint Goal if the team cannot complete the database-related work within the sprint.
+
+Person responsible for coordinating resolution:
+The Scrum Master coordinates communication between the team, Product Owner, trainer, and the person responsible for database access. The technical or database administrator is responsible for restoring access or providing the correct connection details.
+
+Action Taken:
+- Reported the issue to the Scrum Master and trainer.
+- Checked whether the server was running and whether the connection details were correct.
+- Requested the required database permissions or access details.
+- Continued work that did not depend on the live database, such as reviewing requirements, designing table structures, preparing SQL scripts, and defining test cases.
+- Kept the Product Owner informed about any impact on the Sprint Goal.
+
+Current Status:
+Open / In Progress – waiting for SQL Server access to be restored.
+Update this status to Resolved only after the team confirms that database access works.
+
+B. SPRINT RETROSPECTIVE
+
+What went well?
+- The team understood the main objective of the TMS project.
+- User stories were discussed and divided into manageable tasks.
+- Team members shared ideas and clarified requirements.
+- Story Points and priorities helped the team understand the expected effort.
+- The Scrum roles and responsibilities were discussed.
+
+What did not go well?
+- SQL Server access was unavailable, which blocked database-related work.
+- Some requirements needed further clarification.
+- Dependencies were not identified early enough.
+- The team could improve task ownership and progress updates.
+
+What should be improved?
+- Confirm database access and required permissions before starting the sprint.
+- Clarify acceptance criteria before moving stories into the sprint.
+- Assign a clear owner to every task.
+- Raise blockers as soon as they occur instead of waiting until the next meeting.
+
+Actionable Improvement Items:
+
+1. Database readiness check
+Action: Verify SQL Server installation, connection, credentials, and permissions before the next sprint begins.
+Owner: Scrum Master coordinates; database administrator or assigned technical member performs the check.
+Target: Before the next Sprint Planning.
+
+2. Improve story readiness
+Action: Review each selected story for a clear description, acceptance criteria, priority, estimate, and dependencies before sprint commitment.
+Owner: Product Owner and Developers, facilitated by the Scrum Master.
+Target: During Backlog Refinement and before Sprint Planning.
+
+3. Improve task tracking
+Action: Assign an owner and update the JIRA status for every active task at least once per working day.
+Owner: All Developers.
+Target: Throughout the next sprint.
+
+C. MID-SPRINT CHANGE – COURSE WAITLIST MANAGEMENT
+
+Scenario:
+The Product Owner requests a new Course Waitlist Management feature during the Sprint.
+
+How should the team handle the new requirement?
+- The team should not immediately add the new work to the active Sprint without discussion.
+- The Product Owner should create and describe the new requirement as a Product Backlog item.
+- The Product Owner should explain the business value and urgency.
+- The Developers should discuss the effort, technical impact, and dependencies.
+- The Product Owner may reorder the Product Backlog based on priority.
+- If the requirement is important, the Product Owner and Developers can discuss scope adjustments while protecting the Sprint Goal.
+- If the change makes the Sprint Goal obsolete, the Product Owner may cancel the Sprint. This is an exceptional decision, not the normal response to every new request.
+
+Who should discuss the change?
+The Product Owner and Developers discuss the requirement and its impact. The Scrum Master facilitates the discussion and helps ensure that Scrum is followed. The Product Owner remains responsible for Product Backlog ordering.
+
+How will the team protect the Sprint Goal?
+- Keep the current Sprint Goal as the team's main focus.
+- Avoid adding work that puts the Sprint Goal at risk.
+- Negotiate scope with the Product Owner if a change is necessary.
+- Move the waitlist feature into a future sprint if it is not essential to the current Sprint Goal.
+- Make any agreed changes transparent in JIRA.
+
+============================================================
+TASK 5: AGILE AND DEVOPS
+============================================================
+
+5.1 Continuous Integration (CI)
+
+Continuous Integration is a software development practice in which developers frequently commit their code changes to a shared repository. Whenever code is committed, automated checks such as linting and unit tests can run to identify problems early.
+
+Example for TMS:
+When a developer commits a change to the Learner Management module, the CI process can automatically check code quality and run unit tests.
+
+5.2 Continuous Delivery (CD)
+
+Continuous Delivery is the practice of keeping software changes in a deployable condition. After code passes the required build, test, and review checks, it can be packaged and made ready for deployment. Deployment to production may still require approval.
+
+Example for TMS:
+After the TMS application passes its automated tests and review process, a tested build can be prepared for deployment to a staging or production environment.
+
+5.3 Three Activities That Can Be Automated
+
+1. Automated code quality checks:
+   Run linting and formatting checks whenever code is committed.
+
+2. Automated testing:
+   Run unit tests and relevant integration tests to identify defects.
+
+3. Automated build and deployment preparation:
+   Build the application and package the verified version for a test or staging environment.
+
+5.4 Definition of Done (DoD) Mapped to CI/CD Stages
+
+Stage 1 – Code Commit
+- Developer commits the completed code to the shared repository.
+- Commit message explains the change.
+- Code is pushed to the correct branch.
+
+Stage 2 – Linting
+- Automated linting checks code style and common errors.
+- Code follows the agreed project standards.
+- Linting errors are corrected before proceeding.
+
+Stage 3 – Unit Testing
+- Relevant unit tests are executed.
+- Tests pass successfully.
+- Failed tests are fixed and rerun.
+- New functionality has suitable test coverage based on the team's agreed standard.
+
+Stage 4 – Code Review
+- Another team member reviews the code.
+- The implementation meets the acceptance criteria.
+- Important feedback is addressed.
+- No unresolved critical review comments remain.
+
+Stage 5 – Merge
+- All required checks pass.
+- The reviewed code is merged into the agreed target branch.
+- The merged version does not introduce known critical issues.
+- The JIRA issue is updated and can be marked Done only when all agreed Definition of Done conditions are satisfied.
+
+============================================================
+TASK 6: DISTRIBUTED AGILE TEAMS
+============================================================
+
+6.1 Sample Asynchronous Daily Stand-up Update
+
+Name: [Your Name]
+Project: Training Management System
+Date: [Enter Date]
+
+Yesterday:
+- Reviewed the TMS Sprint 1 backlog in JIRA.
+- Worked on breaking selected user stories into technical tasks.
+- Reviewed the Learner, Course, and Trainer data requirements.
+- Discussed the Sprint Goal with the team.
+
+Today:
+- Continue updating the Sprint 1 backlog in JIRA.
+- Finalize story estimates and acceptance criteria.
+- Review dependencies between the master-data modules and later TMS modules.
+- Coordinate with the team regarding database readiness.
+
+Blockers:
+- SQL Server database access is currently unavailable.
+- Database creation and connection testing are dependent on receiving valid access and permissions.
+- The issue has been communicated for resolution.
+
+Important:
+This is a sample update. Replace the activities with the work you actually completed and plan to do.
+
+6.2 Live Stand-up vs Asynchronous Stand-up
+
+Difference 1 – Communication method
+Live Stand-up:
+Team members meet at the same time through a physical meeting or video call and share updates directly.
+
+Asynchronous Stand-up:
+Team members post their updates through JIRA, chat, or another shared platform at different times. Everyone can read the updates later.
+
+Difference 2 – Time and participation
+Live Stand-up:
+Requires everyone to be available at the scheduled meeting time. Questions and clarifications can be discussed immediately.
+
+Asynchronous Stand-up:
+Provides flexibility for distributed teams working in different time zones or schedules. Responses may take longer because team members are not communicating at the same time.
+
+============================================================
+TASK 7: INTERVIEW PREPARATION
+============================================================
+
+1. What is Sprint Planning?
+
+Sprint Planning is a Scrum event conducted at the beginning of a Sprint. During this event, the Scrum Team discusses why the Sprint is valuable, what work can be completed, and how the selected work will be done. The team defines a Sprint Goal and selects Product Backlog items for the Sprint. Developers break the selected stories into tasks and estimate the work.
+
+2. What is the purpose of Daily Scrum?
+
+The Daily Scrum is a 15-minute event for Developers to inspect progress toward the Sprint Goal and adapt the Sprint Backlog if needed. It helps the team identify problems early and plan the next day's work. It is not a status meeting for the Scrum Master or manager.
+
+3. What happens during Backlog Refinement?
+
+During Backlog Refinement, the Product Owner and Developers review upcoming Product Backlog items. They clarify requirements, add or improve acceptance criteria, split large stories, discuss dependencies, and estimate effort where appropriate. The purpose is to make backlog items clear and ready for future Sprint Planning.
+
+4. What is the difference between Sprint Review and Sprint Retrospective?
+
+Sprint Review:
+- Focuses on the product and the work completed during the Sprint.
+- The Scrum Team and stakeholders inspect the Increment.
+- Feedback is collected.
+- The Product Backlog may be updated based on feedback and changes.
+
+Sprint Retrospective:
+- Focuses on the team's way of working.
+- The Scrum Team discusses what went well, what problems occurred, and what can be improved.
+- The team agrees on improvement actions for the next Sprint.
+
+In short, Sprint Review improves the product, while Sprint Retrospective improves the team's process and collaboration.
+
+5. What is an impediment?
+
+An impediment is anything that blocks or slows the team's progress toward the Sprint Goal. Examples include unavailable database access, missing permissions, unclear requirements, or technical issues. The Scrum Master helps the team address impediments, while the team collaborates to resolve them.
+
+6. How is Sprint Velocity calculated?
+
+Sprint Velocity is the total number of Story Points completed by the team during a Sprint. Only stories that meet the Definition of Done are counted.
+
+Example:
+If the team completes stories worth 5, 3, and 2 Story Points, the Sprint Velocity is:
+
+5 + 3 + 2 = 10 Story Points.
+
+Velocity is a planning aid based on the team's past performance. It is not an individual performance measurement.
+
+7. What does a Burndown Chart show?
+
+A Burndown Chart shows the amount of remaining work in a Sprint over time. It compares the remaining work with the time left in the Sprint. It helps the team understand whether work is progressing as expected and whether the Sprint Goal may be at risk.
+
+8. What happens when a new requirement arrives during a Sprint?
+
+The new requirement is discussed with the Product Owner and Developers. The Product Owner adds it to the Product Backlog and decides its priority. The team considers its value, effort, and impact on the Sprint Goal. The team should not automatically add new work if it puts the Sprint Goal at risk. Scope can be negotiated with the Product Owner. If the Sprint Goal becomes obsolete, the Product Owner can cancel the Sprint.
+
+9. What is Continuous Integration?
+
+Continuous Integration is a development practice in which developers frequently merge or commit their code changes into a shared repository. Automated checks, such as linting, builds, and unit tests, run to detect integration problems early.
+
+10. How does Agile support DevOps?
+
+Agile supports DevOps by encouraging small and frequent development work, regular feedback, collaboration, and continuous improvement. DevOps extends this collaboration across development and operations through automation, continuous integration, delivery, testing, and deployment. Together, Agile and DevOps help teams deliver reliable software more frequently.

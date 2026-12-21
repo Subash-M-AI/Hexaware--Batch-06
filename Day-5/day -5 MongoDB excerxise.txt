@@ -1,0 +1,175 @@
+day -5
+
+help
+db.help()
+
+Display MongoDB help
+help
+Step 3: Display database methods
+db.help()
+Step 4: Display collection methods
+db.students.help()
+
+1. MongoDB comparison operators
+Operator	Full form	Meaning
+$gt	Greater Than	Greater than
+$lt	Less Than	Less than
+$gte	Greater Than or Equal	Greater than or equal to
+$lte	Less Than or Equal	Less than or equal to
+$eq	Equal	Equal to
+$ne	Not Equal	Not equal to
+MONGODB
+
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\subas>mongod --version
+db version v8.2.1
+Build Info: {
+    "version": "8.2.1",
+    "gitVersion": "3312bdcf28aa65f5930005e21c2cb130f648b8c3",
+    "modules": [],
+    "allocator": "tcmalloc-gperf",
+    "environment": {
+        "distmod": "windows"
+    }
+}
+
+C:\Users\subas>mongosh --version
+2.8.2
+
+C:\Users\subas>where mongosh
+C:\Program Files\mongosh\mongosh.exe
+
+C:\Users\subas>mysql -u root -p
+Enter password:
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+
+C:\Users\subas>mongosh
+Current Mongosh Log ID: 6b24d251f85aee65293682d0
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.2
+Using MongoDB:          8.2.1
+Using Mongosh:          2.8.2
+mongosh 2.9.2 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-18T09:32:07.875+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+TMS                    8.00 KiB
+admin                 48.00 KiB
+ai_ethics_platform    72.00 KiB
+authdb                16.00 KiB
+config                72.00 KiB
+crackgd                8.00 KiB
+diawise                1.25 MiB
+diawise_ai           240.00 KiB
+local                116.00 KiB
+myDatabase3           40.00 KiB
+mydb                 116.00 KiB
+skilltwin            576.00 KiB
+student_exam_system  164.00 KiB
+test> use TMS
+switched to db TMS
+TMS> db.learner_feedback.insertOne({Learner_ID:101,Learner_name:"subash",Email:"subash@gmail.com",Age:20,City:"salem"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b24d433f85aee65293682d1')
+}
+TMS> de.learner_feedback.find()
+ReferenceError: de is not defined
+TMS> db.learner_feedback.find()
+[
+  {
+    _id: ObjectId('6b24d433f85aee65293682d1'),
+    Learner_ID: 101,
+    Learner_name: 'subash',
+    Email: 'subash@gmail.com',
+    Age: 20,
+    City: 'salem'
+  }
+]
+TMS> db.learner.insertOne({Learner_ID:101,,Learner_name:"raja",Email:"raja@gmail.com"})
+Uncaught:
+SyntaxError: Unexpected token (1:37)
+
+> 1 | db.learner.insertOne({Learner_ID:101,,Learner_name:"raja",Email:"raja@gmail.com"})
+    |                                      ^
+  2 |
+
+TMS> db.learner.insertOne({Learner_ID:101,Learner_name:"raja",Email:"raja@gmail.com"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b24f6a1f85aee65293682d2')
+}
+TMS> db.learner.find()
+[
+  {
+    _id: ObjectId('6b24f6a1f85aee65293682d2'),
+    Learner_ID: 101,
+    Learner_name: 'raja',
+    Email: 'raja@gmail.com'
+  }
+]
+TMS> help
+
+  Shell Help:
+
+    log                                        'log.info(<msg>)': Write a custom info/warn/error/fatal/debug message to the log file
+                                               'log.getPath()': Gets a path to the current log file
+
+    use                                        Set current database
+    show                                       'show databases'/'show dbs': Print a list of all available databases
+                                               'show collections'/'show tables': Print a list of all collections for current database
+                                               'show profile': Prints system.profile information
+                                               'show users': Print a list of all users for current database
+                                               'show roles': Print a list of all roles for current database
+                                               'show log <name>': Display log for current connection, if name is not set uses 'global'
+                                               'show logs': Print all logger names.
+    exit                                       Quit the MongoDB shell with exit/exit()/.exit
+    quit                                       Quit the MongoDB shell with quit/quit()
+    Mongo                                      Create a new connection and return the Mongo object. Usage: new Mongo(URI, options [optional])
+    connect                                    Create a new connection and return the Database object. Usage: connect(URI, username [optional], password [optional])
+    it                                         result of the last line evaluated; use to further iterate
+    version                                    Shell version
+    load                                       Loads and runs a JavaScript file into the current shell environment
+    enableTelemetry                            Enables collection of anonymous usage data to improve the mongosh CLI
+    disableTelemetry                           Disables collection of anonymous usage data to improve the mongosh CLI
+    passwordPrompt                             Prompts the user for a password
+    sleep                                      Sleep for the specified number of milliseconds
+    print                                      Prints the contents of an object to the output
+    printjson                                  Alias for print()
+    convertShardKeyToHashed                    Returns the hashed value for the input using the same hashing function as a hashed index.
+    cls                                        Clears the screen like console.clear()
+    isInteractive                              Returns whether the shell will enter or has entered interactive mode
+
+  For more information on usage: https://mongodb.com/docs/manual/reference/method
+TMS> db.createCollection("course_content")
+{ ok: 1 }
+TMS> db.createCollection("learner_feedback")
+{ ok: 1 }
+TMS> db.createCollection("activity_log")
+{ ok: 1 }
+TMS> show collections
+activity_log
+course_contents
+learner
+learner_feedback
+TMS> db.course_content.insertOne({course_id:1,course_name:"python",modules:["python basics functions","oop","database"],duration:30,active:true})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b250022f85aee65293682d3')
+}
+TMS> db.activity_log.insertOne({})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b25004af85aee65293682d4')
+}
+TMS> db.activity_log.insertOne({})
+
+db. learner_feedback. insertMany([ {learner_id: 102, learner_name: "neha", feedback: "Good explaination", rating: 4}, {learner_id: 103, learner_name:"rahi", feedback: "Medium explaination, need more coding practice",ra
+ting:3}])
