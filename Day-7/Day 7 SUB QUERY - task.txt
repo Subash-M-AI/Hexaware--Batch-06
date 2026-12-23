@@ -1,0 +1,24 @@
+Day 7 SUB QUERY - task :
+
+ 
+Part A – Single-row Subqueries
+Q1. Display courses whose fee is greater than the average fee of all courses.
+Q2. Find the learner(s) who have the highest age in the Learner table.
+Q3. Display assessment records where the score is greater than the overall average assessment score.
+Part B – Multi-row Subqueries: IN and NOT IN
+Q4. Display learners who have enrolled in at least one course.
+Q5. Display courses in which at least one learner has enrolled.
+Q6. Find learners who have not enrolled in any course. Use NOT EXISTS or NOT IN. Consider the NULL behaviour of NOT IN.
+Part C – EXISTS and NOT EXISTS
+Q7. Display learners for whom at least one enrollment record exists.
+Q8. Display courses for which no enrollment record exists.
+Part D – ANY and ALL
+Q9. Display courses whose fee is greater than the fee of ANY course taught in the TMS database.
+Q10. Display courses whose fee is greater than ALL other course fees.
+Part E – Nested and Correlated Subqueries
+Q11. Find learners who are enrolled in the course having the highest fee.
+Q12. Find the highest assessment score for each course using a correlated subquery.
+Q13. Find learners whose attendance count is greater than the average attendance count per learner.
+Part F – Derived Tables and CTEs
+Q14. Calculate the total enrollment count for each course using a derived table in the FROM clause, and display the course name with its enrollment count.
+Q15. Using a CTE, calculate trainer-wise batch counts and display trainers whose batch count is above the average batch count.

@@ -1,0 +1,44 @@
+
+1.  USER STORY – LEARNER ATTENDANCE MANAGEMENT
+
+As a trainer, I want to record and update learner attendance for each
+training session, so that learner attendance records can be maintained
+accurately and monitored easily.
+
+2.  ACCEPTANCE CRITERIA – GIVEN / WHEN / THEN
+
+Acceptance Criterion 1: Mark learner attendance
+
+Given the trainer is logged in and a batch session is available, When
+the trainer selects a learner and marks the learner as Present or
+Absent, Then the system should save the attendance status against that
+learner and session.
+
+Acceptance Criterion 2: View learner attendance
+
+Given attendance records have been saved for a learner, When the trainer
+views that learner’s attendance, Then the system should display the
+learner’s attendance records with the session dates and attendance
+statuses.
+
+3.  FIBONACCI STORY POINT
+
+Story Point: 3
+
+Reason: This story involves recording attendance, saving the status, and
+displaying attendance records. It is a relatively small task with
+limited complexity.
+
+4.  SPRINT GOAL
+
+To enable trainers to record, update, and view learner attendance for
+each training session so that attendance information is maintained
+accurately in the TMS.
+
+5.  DEFINITION OF DONE (DoD)
+
+6.  Attendance can be recorded and saved successfully for the correct
+    learner and training session.
+
+7.  The functionality has been tested, acceptance criteria are
+    satisfied, and the code has been reviewed and approved.

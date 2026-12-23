@@ -1,0 +1,186 @@
+Day-7 Business Scenario
+
+
+The TMS management wants to analyse learner enrollments, attendance and trainer workload. You are required to generate reports using SQL Server and MongoDB.
+Part A – SQL Server
+Database: TMS_DB
+Use the existing tables: Learner, Course, Trainer, Batch, Enrollment, Attendance and Assessment_Score.
+Write SQL queries for the following three business requirements.
+Query 1 – Highest-fee Course Enrollment Report
+Management wants to identify learners enrolled in the course with the highest fee.
+Requirements:
+Display Learner_ID and Learner_Name.
+Display Course_Name and Fee.
+Use JOIN to combine the required tables.
+Use a nested subquery to identify the highest-fee course.
+Query 2 – Above-Average Attendance Report
+Management wants to identify learners whose total present attendance is greater than the average present attendance per learner.
+Requirements:
+Display Learner_Name.
+Display total present attendance.
+Combine Learner, Enrollment and Attendance tables.
+Use a subquery to calculate the average learner-wise present attendance.
+Display only learners above that average.
+Query 3 – Trainer Workload Report
+Management wants to identify trainers handling more batches than the average number of batches assigned per trainer.
+Requirements:
+Display Trainer_ID and Trainer_Name.
+Display the total number of batches assigned.
+Combine Trainer and Batch tables.
+Use a subquery to calculate the average batch count per trainer.
+Display only trainers whose batch count is greater than the average.
+Part B – MongoDB Aggregation Pipelines
+ 
+Database: TMS_DB
+Use the existing practice collections learners and enrollments.
+Pipeline 1 – Learner Enrollment Report
+Management wants a report showing learner information along with all their enrollment details.
+Requirements:
+Use $lookup to combine learners and enrollments.
+Match learner_id in both collections.
+Store matching records in enrollment_details.
+Display learner name and enrollment details using $project.
+Pipeline 2 – Enrollment-wise Learner Details
+Management wants to see each enrollment along with the corresponding learner information.
+Requirements:
+Start with the enrollments collection.
+Use $lookup to combine it with the learners collection.
+Match learner_id in both collections.
+Use $unwind to display learner details as individual documents.
+Display enrollment ID, course name and learner name using $project.
+
+
+MONGODB:
+
+
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\subas>mongosh
+Current Mongosh Log ID: 6b2a683d93b89428023682d0
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.2
+Using MongoDB:          8.2.1
+Using Mongosh:          2.8.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-18T09:32:07.875+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+TMS                  224.00 KiB
+TMS_Practical        300.00 KiB
+admin                 48.00 KiB
+ai_ethics_platform    72.00 KiB
+authdb                16.00 KiB
+config                36.00 KiB
+crackgd                8.00 KiB
+diawise                1.25 MiB
+diawise_ai           240.00 KiB
+local                116.00 KiB
+myDatabase3           40.00 KiB
+mydb                 116.00 KiB
+skilltwin            576.00 KiB
+student_exam_system  164.00 KiB
+test> use TMS_Practical
+switched to db TMS_Practical
+TMS_Practical> use TMS_DB
+|
+| db.learners.aggregate([
+|     {
+|         $lookup: {
+|             from: "enrollments",
+|             localField: "learner_id",
+|             foreignField: "learner_id",
+|             as: "enrollment_details"
+|         }
+|     },
+|     {
+|         $project: {
+|             _id: 0,
+|             learner_name: 1,
+|             enrollment_details: 1
+|         }
+|     }
+| ]);
+switched to db TMS_DB
+TMS_DB> use TMS_Practical
+switched to db TMS_Practical
+TMS_Practical> db.learners.aggregate([
+|     {
+|         $lookup: {
+|             from: "enrollments",
+|             localField: "learner_id",
+|             foreignField: "learner_id",
+|             as: "enrollment_details"
+|         }
+|     },
+|     {
+|         $project: {
+|             _id: 0,
+|             learner_name: 1,
+|             enrollment_details: 1
+|         }
+|     }
+| ]);
+[
+  {
+    learner_name: 'Amit',
+    enrollment_details: [
+      {
+        _id: ObjectId('6b28f785d2d4b439663682d6'),
+        enrollment_id: 1,
+        learner_id: 101,
+        course_name: 'Python'
+      },
+      {
+        _id: ObjectId('6b28f785d2d4b439663682d8'),
+        enrollment_id: 3,
+        learner_id: 101,
+        course_name: 'SQL'
+      }
+    ]
+  },
+  {
+    learner_name: 'Neha',
+    enrollment_details: [
+      {
+        _id: ObjectId('6b28f785d2d4b439663682d7'),
+        enrollment_id: 2,
+        learner_id: 102,
+        course_name: 'Java'
+      }
+    ]
+  },
+  { learner_name: 'Raj', enrollment_details: [] }
+]
+TMS_Practical> db.enrollments.aggregate([
+|     {
+|         $lookup: {
+|             from: "learners",
+|             localField: "learner_id",
+|             foreignField: "learner_id",
+|             as: "learner_details"
+|         }
+|     },
+|     {
+|         $unwind: "$learner_details"
+|     },
+|     {
+|         $project: {
+|             _id: 0,
+|             enrollment_id: 1,
+|             course_name: 1,
+|             learner_name: "$learner_details.learner_name"
+|         }
+|     }
+| ]);
+[
+  { enrollment_id: 1, course_name: 'Python', learner_name: 'Amit' },
+  { enrollment_id: 2, course_name: 'Java', learner_name: 'Neha' },
+  { enrollment_id: 3, course_name: 'SQL', learner_name: 'Amit' }
+]
+TMS_Practical>

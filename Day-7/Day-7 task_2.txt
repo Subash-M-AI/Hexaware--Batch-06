@@ -1,0 +1,25 @@
+Assignment 
+
+Part A – Equi Join
+Display learner name, learner ID, enrollment ID and enrollment date.
+Display course name, course fee and enrollment ID.
+Display batch name along with the assigned trainer name.
+Display learner name, course name and trainer name using multiple table joins.
+Part B – Self Join
+Find pairs of batches running under the same course.
+Find pairs of batches assigned to the same trainer.
+Part C – Single-row and Multi-row Subqueries
+Find courses whose fees are greater than the average course fee.
+Find learners whose age is greater than the average age of all learners.
+Find learners who have enrolled in at least one course using the IN operator.
+Find courses that have no enrollment records using NOT EXISTS.
+Part D – ANY and ALL
+Find courses whose fees are greater than the fee of at least one other course using ANY.
+Find the most expensive course using ALL.
+Part E – Nested and Correlated Subqueries
+Find learners enrolled in the highest-fee course.
+Find learners whose assessment scores are greater than the overall average assessment score.
+Find trainers handling more batches than the average number of batches per trainer.
+Bonus Challenge
+Find learners who have never attended any class.
+Hint: Use NOT EXISTS with the Enrollment and Attendance tables.
